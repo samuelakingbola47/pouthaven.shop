@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Pout Haven — Unleash your inner diva",
+      "hasCanvas": false,
+      "bodyTextLen": 2871,
+      "bodyTextHash": "5efaadeb709aaf3261318571c5d162c25d4dbbe6d0cfb2607fd44b3653d16542",
+      "bodyTextPrefix": "Skip to content Ijebu Ode · Nigeria-wide and international deliv",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/home.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Pout Haven — Unleash your inner diva",
+      "hasCanvas": false,
+      "bodyTextLen": 2784,
+      "bodyTextHash": "7e138e95161783b77f68ec1c9de993c95e12be8c1961f2aa3f49070bb75c7842",
+      "bodyTextPrefix": "Skip to content Ijebu Ode · Nigeria-wide and international deliv",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/home-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/home.json"
+}

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+
+  --color-paper: #faf8fc;
+  --color-ink: #281332;
+  --color-muted: #6d5a7c;
+  --color-line: #e6dced;
+  --color-lilac: #e8ddfb;
+  --color-lavender: #b99af5;
+  --color-violet: #5423a5;
+  --color-magenta: #d90b83;
+  --color-blush: #f8eef3;
+  --color-rose: #f6e3ec;
+  --color-cream: #f4efe8;
+  --color-cocoa: #efe4da;
+
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-lilac);
+    color: var(--color-ink);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  padding: 0.75rem 1rem;
+  color: var(--color-ink);
+}
+
+@utility field-area {
+  width: 100%;
+  min-height: 9rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  padding: 0.75rem 1rem;
+  color: var(--color-ink);
+}
+
+@utility aspect-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+@keyframes ph-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ph-marquee {
+  animation: ph-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-marquee {
+    animation: none;
+  }
+}
