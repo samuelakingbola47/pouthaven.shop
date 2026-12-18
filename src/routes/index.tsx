@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { brand } from "@/lib/brand";
+import { publicUrl } from "@/lib/public-url";
 import { collectionImage, getProduct, type Product } from "@/lib/catalog";
 import { Button } from "@/components/button";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -64,7 +65,7 @@ function Home() {
             className="relative block overflow-hidden rounded-3xl bg-lilac"
           >
             <img
-              src="/products/lip-oil-hand.jpg"
+              src={publicUrl("/products/lip-oil-hand.jpg")}
               alt="A hand holding a clear roller bottle of Pout Haven hydrating lip oil"
               width={1200}
               height={1600}

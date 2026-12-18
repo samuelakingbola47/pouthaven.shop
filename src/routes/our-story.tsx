@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { brand } from "@/lib/brand";
+import { publicUrl } from "@/lib/public-url";
 import { collectionImage } from "@/lib/catalog";
 import { Button } from "@/components/button";
 
@@ -66,7 +67,7 @@ function StoryPage() {
 
       <section className="shell grid items-center gap-10 py-16 lg:grid-cols-2">
         <img
-          src="/products/clear-glaze-display.jpg"
+          src={publicUrl("/products/clear-glaze-display.jpg")}
           alt="A tray of Pout Haven clear hydrating lip gloss tubes"
           width={1200}
           height={1600}

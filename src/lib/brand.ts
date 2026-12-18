@@ -1,3 +1,5 @@
+import { publicUrl } from "@/lib/public-url";
+
 export const brand = {
   name: "Pout Haven",
   tagline: "Unleash your inner diva with our gloss",
@@ -8,7 +10,7 @@ export const brand = {
   whatsapp: "https://wa.me/2348162831760",
   phoneDisplay: "+234 816 283 1760",
   location: "Ijebu Ode, Ogun State, Nigeria",
-  logo: "/brand/logo.png",
+  logo: publicUrl("/brand/logo.png"),
   logoAlt: "Pout Haven logo",
 } as const;
 

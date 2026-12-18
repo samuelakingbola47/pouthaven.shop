@@ -1,3 +1,5 @@
+import { publicUrl } from "@/lib/public-url";
+
 export type ProductImage = {
   type: "image";
   src: string;
@@ -229,10 +231,17 @@ export const products: Product[] = [
   },
 ];
 
+for (const product of products) {
+  for (const item of product.media) {
+    item.src = publicUrl(item.src);
+    if (item.type === "video") item.poster = publicUrl(item.poster);
+  }
+}
+
 export const bundles: Bundle[] = [];
 
 export const collectionImage = {
-  src: "/products/collection-lineup.jpg",
+  src: publicUrl("/products/collection-lineup.jpg"),
   alt: "Four Pout Haven lip gloss tubes in pink, red, brown and clear, lined up on white faux fur",
 };
 
