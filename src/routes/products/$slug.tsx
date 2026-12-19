@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { getBySlug, relatedProducts, type Product, type ProductMedia } from "@/lib/catalog";
+import { getBySlug, groundClassName, relatedProducts, type Product, type ProductMedia } from "@/lib/catalog";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/button";
 import { Price, RateNote } from "@/components/price";
 import { ProductTile } from "@/components/product-tile";
@@ -49,9 +50,11 @@ function ProductView({ product }: { product: Product }) {
         <span aria-hidden="true"> / </span>
         {product.name}
       </p>
-      <div className="mt-6 grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Gallery media={media} />
+      <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
+        <div>
+          <div className={cn("rounded-3xl p-3", groundClassName(product.ground))}>
+            <Gallery media={media} />
+          </div>
           {product.media.length > 1 ? (
             <div className="mt-3 flex gap-2">
               {product.media.map((entry, index) => {
@@ -61,7 +64,7 @@ function ProductView({ product }: { product: Product }) {
                     key={entry.src}
                     type="button"
                     onClick={() => setActive(index)}
-                    className={`h-20 w-16 overflow-hidden rounded-xl border ${index === active ? "border-violet" : "border-line"}`}
+                    className={`h-16 w-12 overflow-hidden rounded-xl border ${index === active ? "border-violet" : "border-line"}`}
                     aria-label={entry.type === "video" ? "Play product clip" : `Photo ${index + 1}`}
                     aria-current={index === active}
                   >
@@ -72,7 +75,7 @@ function ProductView({ product }: { product: Product }) {
             </div>
           ) : null}
         </div>
-        <div className="lg:col-span-5">
+        <div>
           <p className="text-xs font-medium uppercase tracking-widest text-violet">{product.collection}</p>
           <h1 className="mt-2 font-display text-5xl">{product.name}</h1>
           <div className="mt-4">
@@ -138,7 +141,7 @@ function Gallery({ media }: { media: ProductMedia | undefined }) {
         controls
         playsInline
         poster={media.poster}
-        className="aspect-portrait w-full rounded-3xl bg-lilac object-cover"
+        className="product-photo rounded-2xl bg-paper/40 object-cover"
       >
         <source src={media.src} type="video/mp4" />
       </video>
@@ -151,7 +154,7 @@ function Gallery({ media }: { media: ProductMedia | undefined }) {
       alt={media.alt}
       width={1200}
       height={1600}
-      className="aspect-portrait w-full rounded-3xl object-cover"
+      className="product-photo rounded-2xl object-cover"
     />
   );
 }

@@ -11,6 +11,7 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { Price, RateLoader } from "@/components/price";
 import { useMounted } from "@/components/use-mounted";
 import { useCart } from "@/stores/cart";
+import { usePoutMemory } from "@/stores/pout";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -257,6 +258,7 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const remove = useCart((state) => state.remove);
   const resolved = mounted ? resolveLines(lines) : [];
   const subtotal = subtotalOf(resolved);
+  const remember = usePoutMemory((state) => state.remember);
   useDialogLock(open, onClose);
   useEffect(() => {
     if (open) panelRef.current?.querySelector("button")?.focus();
@@ -352,7 +354,12 @@ function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 </Link>
               </Button>
               <Button asChild variant="ghost" className="w-full">
-                <a href={whatsappHref(orderMessage(resolved))}>Order on WhatsApp</a>
+                <a
+                  href={whatsappHref(orderMessage(resolved))}
+                  onClick={() => remember(resolved.map((line) => ({ id: line.id, name: line.name })))}
+                >
+                  Order on WhatsApp
+                </a>
               </Button>
               <button type="button" onClick={onClose} className="w-full py-2 text-sm text-muted">
                 Continue shopping

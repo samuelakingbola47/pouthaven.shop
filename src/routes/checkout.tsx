@@ -9,6 +9,7 @@ import { Button } from "@/components/button";
 import { Price, RateNote } from "@/components/price";
 import { useMounted } from "@/components/use-mounted";
 import { useCart } from "@/stores/cart";
+import { usePoutMemory } from "@/stores/pout";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -48,6 +49,7 @@ function CheckoutPage() {
   const mounted = useMounted();
   const lines = useCart((state) => state.lines);
   const resolved = useMemo(() => (mounted ? resolveLines(lines) : []), [mounted, lines]);
+  const remember = usePoutMemory((state) => state.remember);
   const subtotal = subtotalOf(resolved);
   const [values, setValues] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
@@ -95,6 +97,7 @@ function CheckoutPage() {
       return;
     }
     setErrors({});
+    remember(resolved.map((line) => ({ id: line.id, name: line.name })));
     const href = whatsappHref(
       orderMessage(resolved, {
         name: parsed.data.name,

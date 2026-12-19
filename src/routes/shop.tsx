@@ -46,10 +46,9 @@ function ShopPage() {
       <section className="shell pb-10">
         <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
         <div className="mt-3 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h1 className="font-display text-5xl leading-tight sm:text-6xl lg:col-span-7">Glossy Goodness</h1>
+          <h1 className="font-display text-5xl leading-tight sm:text-6xl lg:col-span-7">Choose your shade.</h1>
           <p className="text-lg leading-relaxed text-muted lg:col-span-5">
-            Hydrating, tinted, made to layer with a liner or wear alone. Five products, real
-            photographs, prices in naira.
+            Oil, or one of four glosses. The colour is the clue. Prices stay in naira.
           </p>
         </div>
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -96,11 +95,9 @@ function ShopPage() {
           <p className="font-display text-3xl">Nothing in this filter.</p>
         </section>
       ) : (
-        <section className="shell grid gap-x-5 gap-y-10 pb-16 md:grid-cols-2">
+        <section className="shell grid grid-cols-2 gap-x-4 gap-y-10 pb-16 sm:grid-cols-3">
           {visible.map((product, index) => (
-            <div key={product.id} className={index % 2 === 1 ? "md:mt-16" : undefined}>
-              <ProductTile product={product} showDescription priority={index === 0} />
-            </div>
+            <ProductTile key={product.id} product={product} priority={index === 0} />
           ))}
         </section>
       )}

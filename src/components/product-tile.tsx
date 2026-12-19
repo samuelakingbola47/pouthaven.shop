@@ -24,11 +24,11 @@ export function ProductTile({
   const alt = media?.alt ?? product.name;
 
   return (
-    <article className={cn("flex h-full flex-col overflow-hidden rounded-3xl", groundClassName(product.ground), className)}>
+    <article className={cn("flex h-full flex-col", className)}>
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
-        className="block overflow-hidden"
+        className={cn("block rounded-3xl p-2.5", groundClassName(product.ground))}
       >
         <img
           src={src}
@@ -37,34 +37,29 @@ export function ProductTile({
           height={1600}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          className="aspect-portrait w-full object-cover motion-safe:transition motion-safe:duration-500 hover:scale-105"
+          className="frame-photo rounded-2xl bg-paper/50"
         />
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-violet">{product.scent}</p>
-            <h3 className="mt-1 font-display text-2xl leading-tight">
-              <Link to="/products/$slug" params={{ slug: product.slug }}>
-                {product.name}
-              </Link>
-            </h3>
-          </div>
-          <Price ngn={product.priceNgn} />
-        </div>
+      <div className="flex flex-1 flex-col gap-2 px-1 pt-3">
+        <p className="text-xs font-medium uppercase tracking-widest text-violet">{product.scent}</p>
+        <h3 className="font-display text-xl leading-tight">
+          <Link to="/products/$slug" params={{ slug: product.slug }}>
+            {product.name}
+          </Link>
+        </h3>
+        <Price ngn={product.priceNgn} />
         {showDescription ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted">{product.description}</p>
+          <p className="line-clamp-2 text-sm leading-relaxed text-muted">{product.description}</p>
         ) : null}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
-          <p className="text-xs text-muted">{product.available ? "In stock" : "Unavailable"}</p>
+        <div className="mt-auto pt-1">
           <Button
             size="sm"
-            variant="ink"
+            variant="ghost"
             disabled={!product.available}
             onClick={() => add(product.id, 1)}
             aria-label={`Add ${product.name} to bag`}
           >
-            Add
+            {product.available ? "Add" : "Unavailable"}
           </Button>
         </div>
       </div>

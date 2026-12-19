@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { brand } from "@/lib/brand";
+import { brand, whatsappHref } from "@/lib/brand";
 import { publicUrl } from "@/lib/public-url";
 import { collectionImage, getProduct, type Product } from "@/lib/catalog";
 import { Button } from "@/components/button";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { Price } from "@/components/price";
 import { ProductTile } from "@/components/product-tile";
+import { useMounted } from "@/components/use-mounted";
+import { usePoutMemory } from "@/stores/pout";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,6 +35,9 @@ function Home() {
   const clear = requireProduct("clear-glaze");
   const chocolate = requireProduct("chocolate-gloss");
   const loop = [oil, pink, red, clear, chocolate];
+  const mounted = useMounted();
+  const shades = usePoutMemory((state) => state.shades);
+  const lastPout = mounted ? shades : [];
 
   return (
     <>
@@ -45,8 +50,8 @@ function Home() {
             Unleash your inner <span className="italic text-magenta">diva</span> with our gloss
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
-            A strawberry lip oil and four glosses, photographed as they really are. Playful,
-            feminine, and made to be worn.
+            Pick a shine. Wear it like you mean it. A strawberry lip oil and four glosses, made to
+            be seen.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>
@@ -62,7 +67,7 @@ function Home() {
           <Link
             to="/products/$slug"
             params={{ slug: oil.slug }}
-            className="relative block overflow-hidden rounded-3xl bg-lilac"
+            className="ph-shine block rounded-3xl bg-lilac"
           >
             <img
               src={publicUrl("/products/lip-oil-hand.jpg")}
@@ -70,9 +75,9 @@ function Home() {
               width={1200}
               height={1600}
               fetchPriority="high"
-              className="aspect-portrait w-full object-cover sm:aspect-auto sm:max-h-screen"
+              className="hero-photo rounded-3xl"
             />
-            <span className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 rounded-2xl bg-paper/95 p-4 sm:right-auto sm:max-w-xs">
+            <span className="absolute bottom-4 left-4 z-10 right-4 flex items-end justify-between gap-3 rounded-2xl bg-paper/95 p-4 sm:right-auto sm:max-w-xs">
               <span>
                 <span className="block text-xs uppercase tracking-widest text-violet">Start here</span>
                 <span className="mt-1 block font-display text-2xl">Hydrating Lip Oil</span>
@@ -84,6 +89,26 @@ function Home() {
           </Link>
         </div>
       </section>
+
+      {lastPout.length > 0 ? (
+        <section className="shell pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-lilac px-5 py-4">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-widest text-violet">Your last pout</p>
+              <p className="mt-1 font-display text-2xl">{lastPout.map((shade) => shade.name).join(" · ")}</p>
+            </div>
+            <Button asChild size="sm" variant="ink">
+              <a
+                href={whatsappHref(
+                  `Hello Pout Haven, I would like to reorder: ${lastPout.map((shade) => shade.name).join(", ")}.`,
+                )}
+              >
+                Reorder on WhatsApp
+              </a>
+            </Button>
+          </div>
+        </section>
+      ) : null}
 
       <div className="overflow-hidden border-y border-line py-3" aria-hidden="true">
         <div className="ph-marquee flex w-max">
@@ -100,20 +125,16 @@ function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five ways to wear it.</h2>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five shades. One ritual.</h2>
           </div>
           <Link to="/shop" className="text-sm font-medium text-violet">
             View the shop
           </Link>
         </div>
-        <div className="mt-8 grid gap-4 lg:grid-cols-12">
-          <ProductTile product={pink} showDescription priority className="lg:col-span-7" />
-          <div className="grid gap-4 lg:col-span-5">
-            <ProductTile product={red} />
-            <ProductTile product={chocolate} />
-          </div>
-          <ProductTile product={clear} imageIndex={2} showDescription className="lg:col-span-7" />
-          <ProductTile product={oil} className="lg:col-span-5" />
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {loop.map((product) => (
+            <ProductTile key={product.id} product={product} priority={product.id === pink.id} />
+          ))}
         </div>
       </section>
 
@@ -139,7 +160,7 @@ function Home() {
           alt={collectionImage.alt}
           width={1200}
           height={1600}
-          className="aspect-portrait w-full rounded-3xl object-cover"
+          className="hero-photo rounded-3xl"
         />
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-violet">The brand</p>
