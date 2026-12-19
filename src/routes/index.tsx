@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { brand, whatsappHref } from "@/lib/brand";
 import { publicUrl } from "@/lib/public-url";
-import { collectionImage, getProduct, type Product } from "@/lib/catalog";
+import { collectionImage, getProduct, groundClassName, type Product } from "@/lib/catalog";
 import { Button } from "@/components/button";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { Price } from "@/components/price";
 import { ProductTile } from "@/components/product-tile";
 import { useMounted } from "@/components/use-mounted";
 import { usePoutMemory } from "@/stores/pout";
+import { useCart } from "@/stores/cart";
+import { cn } from "@/lib/cn";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,10 +40,12 @@ function Home() {
   const mounted = useMounted();
   const shades = usePoutMemory((state) => state.shades);
   const lastPout = mounted ? shades : [];
+  const add = useCart((state) => state.add);
 
   return (
     <>
-      <section className="shell grid items-end gap-8 pb-8 lg:grid-cols-12 lg:gap-10">
+      <section className="ph-wash">
+      <div className="shell grid items-end gap-8 py-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5 lg:pb-6">
           <p className="text-xs font-medium uppercase tracking-widest text-violet">
             Lip essentials · Ijebu Ode
@@ -88,6 +92,7 @@ function Home() {
             </span>
           </Link>
         </div>
+      </div>
       </section>
 
       {lastPout.length > 0 ? (
@@ -138,20 +143,52 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-blush">
-        <div className="shell grid gap-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Hydrating, in their words", "The oil is described as nourishing and soothing. The glosses are described as moisturizing or extra hydrating. No extra clinical claims."],
-            ["A scent, when they named one", "Strawberry on the oil and Strawberry Pop. Vanilla on Pink Crush. Chocolate on Chocolate Gloss. Clear Glaze’s scent is not stated yet."],
-            ["From clear to deep", "Clear Glaze for an everyday layer. Pink, red, and a brown shade the brand calls melanin-friendly."],
-            ["Sent from Ijebu Ode", "Nigeria-wide delivery, with a provisional window of 2–5 days and up to 7 days nationwide. International shipping is offered; fees are still to be confirmed."],
-          ].map(([title, body]) => (
-            <article key={title} className="rounded-3xl bg-paper p-5">
-              <h3 className="font-display text-2xl">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{body}</p>
-            </article>
-          ))}
+      <section className="shell py-16">
+        <div className="max-w-xl">
+          <p className="text-xs font-medium uppercase tracking-widest text-violet">Layer it</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Oil, then the colour.</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Wear the hydrating oil. Then Pink Crush.
+          </p>
         </div>
+        <div className="mt-8 grid items-center gap-6 sm:grid-cols-2">
+          <LayerFrame product={oil} />
+          <LayerFrame product={pink} />
+        </div>
+        <Button className="mt-6" onClick={() => { add(oil.id, 1); add(pink.id, 1); }}>
+          Add both
+        </Button>
+      </section>
+
+      <section className="shell py-4 pb-16">
+        <div className="max-w-xl">
+          <p className="text-xs font-medium uppercase tracking-widest text-violet">How to wear it</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">The ritual.</h2>
+        </div>
+        <ol className="mt-8 divide-y divide-line border-y border-line">
+          {[
+            [oil, "Under everything. The strawberry oil, before the colour."],
+            [clear, "For the day. Clear on its own, or with a liner."],
+            [pink, "With a liner. Vanilla pink, when you want it sweet."],
+            [red, "When you want it loud. Hot red, strawberry, glossy."],
+            [chocolate, "For evening. The brown shade the brand calls melanin-friendly."],
+          ].map(([product, line], index) => {
+            const item = product as Product;
+            return (
+              <li key={item.id}>
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: item.slug }}
+                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                >
+                  <span className="font-display text-2xl text-violet sm:col-span-1">0{index + 1}</span>
+                  <span className="font-display text-3xl sm:col-span-4">{item.name}</span>
+                  <span className="text-muted sm:col-span-7">{line as string}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <section className="shell grid items-center gap-10 py-16 lg:grid-cols-2">
@@ -206,5 +243,20 @@ function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+function LayerFrame({ product }: { product: Product }) {
+  const media = product.media[0];
+  const src = media.type === "image" ? media.src : media.poster;
+  return (
+    <Link
+      to="/products/$slug"
+      params={{ slug: product.slug }}
+      className={cn("block rounded-3xl p-3", groundClassName(product.ground))}
+    >
+      <img src={src} alt={media.alt} width={1200} height={1600} className="frame-photo rounded-2xl" />
+      <span className="mt-3 block px-1 font-display text-2xl">{product.name}</span>
+    </Link>
   );
 }

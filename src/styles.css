@@ -147,6 +147,11 @@
   .ph-shine::after {
     display: none;
   }
+
+  .ph-wash {
+    animation: none;
+    background-color: transparent;
+  }
 }
 
 .ph-shine {
@@ -169,4 +174,38 @@
   to {
     transform: translateX(420%) skewX(-16deg);
   }
+}
+
+.ph-wash {
+  background-color: var(--color-cocoa);
+  animation: ph-wash 2.8s ease-in-out 1 both;
+}
+
+@keyframes ph-wash {
+  0% {
+    background-color: var(--color-lilac);
+  }
+  45% {
+    background-color: var(--color-blush);
+  }
+  100% {
+    background-color: var(--color-cocoa);
+  }
+}
+
+.ph-shade-word {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: visible;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 12vw, 8.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--color-violet) 16%, transparent);
+  pointer-events: none;
+  user-select: none;
 }

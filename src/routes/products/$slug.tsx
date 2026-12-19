@@ -40,6 +40,7 @@ function ProductView({ product }: { product: Product }) {
   const add = useCart((state) => state.add);
   const media = product.media[active] ?? product.media[0];
   const related = relatedProducts(product.id);
+  const shadeWord = shadeWordFor(product.id);
 
   return (
     <article className="shell pb-16">
@@ -51,12 +52,15 @@ function ProductView({ product }: { product: Product }) {
         {product.name}
       </p>
       <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
-        <div>
-          <div className={cn("rounded-3xl p-3", groundClassName(product.ground))}>
+        <div className="relative py-6">
+          <p className="ph-shade-word" aria-hidden="true">
+            {shadeWord}
+          </p>
+          <div className={cn("relative z-10 mt-14 rounded-3xl p-3", groundClassName(product.ground))}>
             <Gallery media={media} />
           </div>
           {product.media.length > 1 ? (
-            <div className="mt-3 flex gap-2">
+            <div className="relative z-10 mt-3 flex gap-2">
               {product.media.map((entry, index) => {
                 const src = entry.type === "image" ? entry.src : entry.poster;
                 return (
@@ -130,6 +134,14 @@ function ProductView({ product }: { product: Product }) {
       </section>
     </article>
   );
+}
+
+function shadeWordFor(id: string) {
+  if (id === "hydrating-lip-oil") return "Oil";
+  if (id === "pink-crush") return "Pink";
+  if (id === "strawberry-pop") return "Pop";
+  if (id === "clear-glaze") return "Clear";
+  return "Chocolate";
 }
 
 function Gallery({ media }: { media: ProductMedia | undefined }) {
