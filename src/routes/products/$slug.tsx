@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { getBySlug, groundClassName, relatedProducts, type Product, type ProductMedia } from "@/lib/catalog";
+import { focusClassName, getBySlug, groundClassName, relatedProducts, type Product, type ProductMedia } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/button";
 import { Price, RateNote } from "@/components/price";
@@ -56,8 +56,8 @@ function ProductView({ product }: { product: Product }) {
           <p className="ph-shade-word" aria-hidden="true">
             {shadeWord}
           </p>
-          <div className={cn("relative z-10 mt-14 rounded-3xl p-3", groundClassName(product.ground))}>
-            <Gallery media={media} />
+          <div className={cn("relative z-10 mx-auto mt-14 w-full max-w-md rounded-3xl p-3", groundClassName(product.ground))}>
+            <Gallery media={media} focus={focusClassName(product.category)} />
           </div>
           {product.media.length > 1 ? (
             <div className="relative z-10 mt-3 flex gap-2">
@@ -144,7 +144,7 @@ function shadeWordFor(id: string) {
   return "Chocolate";
 }
 
-function Gallery({ media }: { media: ProductMedia | undefined }) {
+function Gallery({ media, focus }: { media: ProductMedia | undefined; focus: string }) {
   if (!media) return null;
   if (media.type === "video") {
     return (
@@ -153,7 +153,7 @@ function Gallery({ media }: { media: ProductMedia | undefined }) {
         controls
         playsInline
         poster={media.poster}
-        className="product-photo rounded-2xl bg-paper/40 object-cover"
+        className={cn("product-photo rounded-2xl bg-paper/40 object-cover", focus)}
       >
         <source src={media.src} type="video/mp4" />
       </video>
@@ -166,7 +166,7 @@ function Gallery({ media }: { media: ProductMedia | undefined }) {
       alt={media.alt}
       width={1200}
       height={1600}
-      className="product-photo rounded-2xl object-cover"
+      className={cn("product-photo rounded-2xl object-cover", focus)}
     />
   );
 }

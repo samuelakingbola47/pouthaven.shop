@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { brand, whatsappHref } from "@/lib/brand";
 import { publicUrl } from "@/lib/public-url";
-import { collectionImage, getProduct, groundClassName, type Product } from "@/lib/catalog";
+import { collectionImage, focusClassName, getProduct, groundClassName, type Product } from "@/lib/catalog";
 import { Button } from "@/components/button";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { Price } from "@/components/price";
@@ -127,35 +127,30 @@ function Home() {
       </div>
 
       <section className="shell py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five shades. One ritual.</h2>
-          </div>
-          <Link to="/shop" className="text-sm font-medium text-violet">
-            View the shop
-          </Link>
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five shades. One ritual.</h2>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="ph-stage mt-10">
           {loop.map((product) => (
             <ProductTile key={product.id} product={product} priority={product.id === pink.id} />
           ))}
         </div>
       </section>
 
-      <section className="shell py-16">
-        <div className="max-w-xl">
+      <section className="shell flex flex-col items-center py-16">
+        <div className="mx-auto max-w-xl text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-violet">Layer it</p>
           <h2 className="mt-3 font-display text-4xl sm:text-5xl">Oil, then the colour.</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
             Wear the hydrating oil. Then Pink Crush.
           </p>
         </div>
-        <div className="mt-8 grid items-center gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-3xl items-center gap-6 sm:grid-cols-2">
           <LayerFrame product={oil} />
           <LayerFrame product={pink} />
         </div>
-        <Button className="mt-6" onClick={() => { add(oil.id, 1); add(pink.id, 1); }}>
+        <Button className="mx-auto mt-6" onClick={() => { add(oil.id, 1); add(pink.id, 1); }}>
           Add both
         </Button>
       </section>
@@ -255,8 +250,8 @@ function LayerFrame({ product }: { product: Product }) {
       params={{ slug: product.slug }}
       className={cn("block rounded-3xl p-3", groundClassName(product.ground))}
     >
-      <img src={src} alt={media.alt} width={1200} height={1600} className="frame-photo rounded-2xl" />
-      <span className="mt-3 block px-1 font-display text-2xl">{product.name}</span>
+      <img src={src} alt={media.alt} width={1200} height={1600} className={cn("frame-photo rounded-2xl", focusClassName(product.category))} />
+      <span className="mt-3 block px-1 text-center font-display text-2xl">{product.name}</span>
     </Link>
   );
 }

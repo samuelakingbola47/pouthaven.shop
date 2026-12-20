@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { brand } from "@/lib/brand";
-import { products, type Category } from "@/lib/catalog";
+import { collectionImage, products, type Category } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { shopFaqs } from "@/lib/places";
 import { ProductTile } from "@/components/product-tile";
@@ -43,15 +43,15 @@ function ShopPage() {
 
   return (
     <>
-      <section className="shell pb-10">
+      <section className="shell pb-10 text-center">
         <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
-        <div className="mt-3 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h1 className="font-display text-5xl leading-tight sm:text-6xl lg:col-span-7">Choose your shade.</h1>
-          <p className="text-lg leading-relaxed text-muted lg:col-span-5">
+        <div className="mx-auto mt-3 max-w-2xl text-center">
+          <h1 className="font-display text-5xl leading-tight sm:text-6xl">Choose your shade.</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
             Oil, or one of four glosses. The colour is the clue. Prices stay in naira.
           </p>
         </div>
-        <div className="mt-8 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col items-center gap-4 border-t border-line pt-5">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter products">
             {filters.map((item) => {
               const active = filter === item.id;
@@ -95,11 +95,18 @@ function ShopPage() {
           <p className="font-display text-3xl">Nothing in this filter.</p>
         </section>
       ) : (
-        <section className="shell grid grid-cols-2 gap-x-4 gap-y-10 pb-16 sm:grid-cols-3">
+        <>
+        <section className="shell pb-12">
+          <div className="overflow-hidden rounded-3xl bg-lilac">
+            <img src={collectionImage.src} alt={collectionImage.alt} className="ph-stage-banner" />
+          </div>
+        </section>
+        <section className="shell ph-stage pb-16">
           {visible.map((product, index) => (
             <ProductTile key={product.id} product={product} priority={index === 0} />
           ))}
         </section>
+        </>
       )}
 
       <section className="shell pb-8">

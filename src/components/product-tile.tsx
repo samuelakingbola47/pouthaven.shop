@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { groundClassName, posterOf, type Product } from "@/lib/catalog";
+import { groundClassName, focusClassName, posterOf, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/button";
 import { Price } from "@/components/price";
@@ -24,11 +24,11 @@ export function ProductTile({
   const alt = media?.alt ?? product.name;
 
   return (
-    <article className={cn("flex h-full flex-col", className)}>
+    <article className={cn("flex h-full flex-col text-center", className)}>
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
-        className={cn("block rounded-3xl p-2.5", groundClassName(product.ground))}
+        className={cn("ph-frame block rounded-3xl p-2.5", groundClassName(product.ground))}
       >
         <img
           src={src}
@@ -37,10 +37,10 @@ export function ProductTile({
           height={1600}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          className="frame-photo rounded-2xl bg-paper/50"
+          className={cn("frame-photo rounded-2xl bg-paper/50", focusClassName(product.category))}
         />
       </Link>
-      <div className="flex flex-1 flex-col gap-2 px-1 pt-3">
+      <div className="flex flex-1 flex-col items-center gap-2 px-1 pt-3">
         <p className="text-xs font-medium uppercase tracking-widest text-violet">{product.scent}</p>
         <h3 className="font-display text-xl leading-tight">
           <Link to="/products/$slug" params={{ slug: product.slug }}>

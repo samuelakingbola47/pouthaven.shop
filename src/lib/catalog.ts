@@ -257,6 +257,10 @@ export function groundClassName(ground: Ground) {
   return groundClass[ground];
 }
 
+export function focusClassName(category: Category) {
+  return category === "lip-oil" ? "frame-focus-hand" : "";
+}
+
 export function getProduct(id: string) {
   return products.find((product) => product.id === id);
 }

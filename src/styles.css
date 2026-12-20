@@ -104,19 +104,24 @@
 }
 
 @utility frame-photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
+  display: block;
   width: 100%;
-  max-height: 18rem;
   object-fit: cover;
-  object-position: center;
+  object-position: center 64%;
+}
+
+@utility frame-focus-hand {
+  object-position: center 42%;
 }
 
 @utility product-photo {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  max-height: 26rem;
+  aspect-ratio: 1;
+  display: block;
+  width: min(100%, 26rem);
+  margin-inline: auto;
   object-fit: cover;
-  object-position: center;
+  object-position: center 64%;
 }
 
 @utility hero-photo {
@@ -135,8 +140,45 @@
   }
 }
 
-.ph-marquee {
-  animation: ph-marquee 32s linear infinite;
+.ph-frame {
+  transition: transform 500ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ph-frame:hover {
+    transform: translateY(-6px);
+  }
+}
+
+.ph-stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 1.25rem;
+}
+
+.ph-stage > * {
+  width: calc(50% - 0.7rem);
+  max-width: 17rem;
+}
+
+@media (min-width: 40rem) {
+  .ph-stage > * {
+    width: calc(33.333% - 0.9rem);
+  }
+}
+
+.ph-stage-banner {
+  height: 16rem;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+@media (min-width: 40rem) {
+  .ph-stage-banner {
+    height: 18rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
