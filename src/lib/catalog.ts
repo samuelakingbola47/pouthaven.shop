@@ -261,6 +261,13 @@ export function focusClassName(category: Category) {
   return category === "lip-oil" ? "frame-focus-hand" : "";
 }
 
+export function wearNote(category: Category) {
+  if (category === "lip-oil") {
+    return "Wear it on its own. You do not need a gloss underneath. If you choose to layer, apply the gloss first, then this oil.";
+  }
+  return "Wear it on its own. You do not need the lip oil first. If you choose to layer, apply this gloss first, then the oil.";
+}
+
 export function getProduct(id: string) {
   return products.find((product) => product.id === id);
 }

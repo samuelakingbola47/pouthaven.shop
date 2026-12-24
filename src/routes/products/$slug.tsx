@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { focusClassName, getBySlug, groundClassName, relatedProducts, type Product, type ProductMedia } from "@/lib/catalog";
+import { focusClassName, getBySlug, groundClassName, relatedProducts, wearNote, type Product, type ProductMedia } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/button";
 import { Price, RateNote } from "@/components/price";
@@ -87,6 +87,10 @@ function ProductView({ product }: { product: Product }) {
           </div>
           <RateNote />
           <p className="mt-5 text-lg leading-relaxed">{product.description}</p>
+          <section className="mt-6 rounded-3xl border border-line p-5">
+            <h2 className="font-display text-2xl">How to wear it</h2>
+            <p className="mt-2 text-sm leading-relaxed">{wearNote(product.category)}</p>
+          </section>
           <p className="mt-3 text-sm text-muted">{product.available ? "In stock" : "Currently unavailable"}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-sm">

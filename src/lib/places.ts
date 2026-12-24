@@ -115,6 +115,10 @@ export const shopFaqs = [
     a: "Hydrating Lip Oil, Pink Crush, Strawberry Pop, Clear Glaze and Chocolate Gloss.",
   },
   {
+    q: "Do I have to use the oil and the gloss together?",
+    a: "No. The lip oil and each gloss can be worn on their own. If you want to layer them, put the colour on first, then the oil. Layering is a choice, not a step you have to follow.",
+  },
+  {
     q: "Are ingredients listed?",
     a: "Not yet. Volume and ingredients will be published when Pout Haven confirms them. Unconfirmed fields are marked on each product.",
   },

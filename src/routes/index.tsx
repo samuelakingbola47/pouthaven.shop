@@ -44,14 +44,16 @@ function Home() {
 
   return (
     <>
-      <section className="ph-wash">
-      <div className="shell grid items-end gap-8 py-8 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5 lg:pb-6">
+      <section className="ph-wash relative overflow-hidden">
+      <div className="ph-orb" aria-hidden="true" />
+      <GlossDust />
+      <div className="shell relative z-10 grid items-end gap-8 py-8 lg:grid-cols-12 lg:gap-10">
+        <div className="ph-rise lg:col-span-5 lg:pb-6">
           <p className="text-xs font-medium uppercase tracking-widest text-violet">
             Lip essentials · Ijebu Ode
           </p>
           <h1 className="mt-4 font-display text-5xl leading-tight sm:text-6xl lg:text-7xl">
-            Unleash your inner <span className="italic text-magenta">diva</span> with our gloss
+            Unleash your inner <span className="ph-diva italic">diva</span> with our gloss
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
             Pick a shine. Wear it like you mean it. A strawberry lip oil and four glosses, made to
@@ -67,7 +69,7 @@ function Home() {
           </div>
           <p className="mt-6 text-sm text-muted">{brand.location} · Nigeria-wide and international</p>
         </div>
-        <div className="lg:col-span-7">
+        <div className="ph-rise lg:col-span-7" style={{ animationDelay: "0.18s" }}>
           <Link
             to="/products/$slug"
             params={{ slug: oil.slug }}
@@ -118,7 +120,7 @@ function Home() {
       <div className="overflow-hidden border-y border-line py-3" aria-hidden="true">
         <div className="ph-marquee flex w-max">
           {[0, 1].map((copy) => (
-            <p key={copy} className="px-4 text-xs font-medium uppercase tracking-widest text-muted">
+            <p key={copy} className="px-6">
               {loop.map((product) => product.name).join("  ·  ")}
               {"  ·  "}
             </p>
@@ -129,26 +131,32 @@ function Home() {
       <section className="shell py-16">
         <div className="mx-auto max-w-xl text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-violet">{brand.collection}</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five shades. One ritual.</h2>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Five shades.</h2>
         </div>
         <div className="ph-stage mt-10">
-          {loop.map((product) => (
-            <ProductTile key={product.id} product={product} priority={product.id === pink.id} />
+          {loop.map((product, index) => (
+            <ProductTile
+              key={product.id}
+              product={product}
+              priority={product.id === pink.id}
+              style={{ animationDelay: `${0.08 + index * 0.08}s` }}
+            />
           ))}
         </div>
       </section>
 
       <section className="shell flex flex-col items-center py-16">
         <div className="mx-auto max-w-xl text-center">
-          <p className="text-xs font-medium uppercase tracking-widest text-violet">Layer it</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Oil, then the colour.</h2>
+          <p className="text-xs font-medium uppercase tracking-widest text-violet">If you layer</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Colour first. Oil after.</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Wear the hydrating oil. Then Pink Crush.
+            Wear the gloss on its own, or the oil on its own. If you use both, the colour goes on
+            first and the oil goes on last. You do not have to layer them.
           </p>
         </div>
         <div className="mx-auto mt-8 grid max-w-3xl items-center gap-6 sm:grid-cols-2">
-          <LayerFrame product={oil} />
-          <LayerFrame product={pink} />
+          <LayerFrame product={pink} label="1 · Colour, if you layer" />
+          <LayerFrame product={oil} label="2 · Then the oil" />
         </div>
         <Button className="mx-auto mt-6" onClick={() => { add(oil.id, 1); add(pink.id, 1); }}>
           Add both
@@ -158,15 +166,18 @@ function Home() {
       <section className="shell py-4 pb-16">
         <div className="max-w-xl">
           <p className="text-xs font-medium uppercase tracking-widest text-violet">How to wear it</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">The ritual.</h2>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Each one stands alone.</h2>
+          <p className="mt-3 text-muted">
+            None of these needs another product. If you layer, gloss first, then oil.
+          </p>
         </div>
         <ol className="mt-8 divide-y divide-line border-y border-line">
           {[
-            [oil, "Under everything. The strawberry oil, before the colour."],
-            [clear, "For the day. Clear on its own, or with a liner."],
-            [pink, "With a liner. Vanilla pink, when you want it sweet."],
-            [red, "When you want it loud. Hot red, strawberry, glossy."],
-            [chocolate, "For evening. The brown shade the brand calls melanin-friendly."],
+            [oil, "On its own. Strawberry lip oil in a roller. No gloss required."],
+            [clear, "An everyday clear gloss. On its own, or with a liner."],
+            [pink, "Vanilla pink. On its own, or with a liner."],
+            [red, "Hot red and strawberry. On its own."],
+            [chocolate, "A brown shade the brand calls melanin-friendly. On its own, or with a liner."],
           ].map(([product, line], index) => {
             const item = product as Product;
             return (
@@ -174,7 +185,8 @@ function Home() {
                 <Link
                   to="/products/$slug"
                   params={{ slug: item.slug }}
-                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  className="ph-rise grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                  style={{ animationDelay: `${index * 0.07}s` }}
                 >
                   <span className="font-display text-2xl text-violet sm:col-span-1">0{index + 1}</span>
                   <span className="font-display text-3xl sm:col-span-4">{item.name}</span>
@@ -196,11 +208,10 @@ function Home() {
         />
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-violet">The brand</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Gloss, as a small daily ritual.</h2>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">The longer story is the founder’s.</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Pout Haven is a lip-essentials brand in Ijebu Ode. The mood is confident, feminine and
-            playful — approachable rather than stiff. The longer story of who started it is still
-            the brand’s to tell.
+            Pout Haven is a lip-essentials brand in Ijebu Ode. The mood they have asked for is
+            confident, feminine and playful. Who started it, and why, is still theirs to write.
           </p>
           <Button asChild className="mt-6">
             <Link to="/our-story">Read our story</Link>
@@ -241,17 +252,51 @@ function Home() {
   );
 }
 
-function LayerFrame({ product }: { product: Product }) {
+function GlossDust() {
+  const bits = [
+    [6, 0, 11, 5],
+    [16, 1.4, 13, 3],
+    [28, 0.6, 10, 6],
+    [41, 2.1, 12, 4],
+    [53, 0.2, 14, 5],
+    [67, 1.8, 9, 3],
+    [78, 0.9, 12, 7],
+    [88, 2.6, 11, 4],
+    [34, 3.2, 15, 3],
+    [72, 3.8, 10, 5],
+  ];
+  return (
+    <div className="ph-dust" aria-hidden="true">
+      {bits.map(([left, delay, duration, size]) => (
+        <span
+          key={`${left}-${delay}`}
+          style={{
+            left: `${left}%`,
+            animationDelay: `${delay}s`,
+            animationDuration: `${duration}s`,
+            width: size,
+            height: size,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function LayerFrame({ product, label }: { product: Product; label: string }) {
   const media = product.media[0];
   const src = media.type === "image" ? media.src : media.poster;
   return (
     <Link
       to="/products/$slug"
       params={{ slug: product.slug }}
-      className={cn("block rounded-3xl p-3", groundClassName(product.ground))}
+      className={cn("ph-frame ph-rise block rounded-3xl p-3", groundClassName(product.ground))}
     >
       <img src={src} alt={media.alt} width={1200} height={1600} className={cn("frame-photo rounded-2xl", focusClassName(product.category))} />
-      <span className="mt-3 block px-1 text-center font-display text-2xl">{product.name}</span>
+      <span className="mt-3 block px-1 text-center text-xs font-medium uppercase tracking-widest text-violet">
+        {label}
+      </span>
+      <span className="mt-1 block px-1 text-center font-display text-2xl">{product.name}</span>
     </Link>
   );
 }

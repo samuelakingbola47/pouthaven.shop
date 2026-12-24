@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { Button } from "@/components/button";
 import { Price } from "@/components/price";
 import { useCart } from "@/stores/cart";
+import type { CSSProperties } from "react";
 
 export function ProductTile({
   product,
@@ -11,12 +12,14 @@ export function ProductTile({
   showDescription = false,
   priority = false,
   className,
+  style,
 }: {
   product: Product;
   imageIndex?: number;
   showDescription?: boolean;
   priority?: boolean;
   className?: string;
+  style?: CSSProperties;
 }) {
   const add = useCart((state) => state.add);
   const media = product.media[imageIndex] ?? product.media[0];
@@ -24,7 +27,7 @@ export function ProductTile({
   const alt = media?.alt ?? product.name;
 
   return (
-    <article className={cn("flex h-full flex-col text-center", className)}>
+    <article className={cn("ph-rise flex h-full flex-col text-center", className)} style={style}>
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
